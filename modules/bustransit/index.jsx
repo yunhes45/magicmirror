@@ -12,7 +12,7 @@ function Transit() {
       const result = {}
       for (const stopId of config.busStops) {
         try {
-          const res = await axios.get('http://ws.bus.go.kr/api/rest/stationinfo/getStationByUid', {
+          const res = await axios.get('http://ws.bus.go.kr/api/rest/arrive/getArrInfoByRouteAll', {
             params: {
               ServiceKey: API_KEY,
               arsId: stopId,
