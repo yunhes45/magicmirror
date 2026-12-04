@@ -90,7 +90,7 @@ function Weather() {
         <div className="text-7xl font-light">{temp}°</div>
         <div className="text-5xl grayscale brightness-150 opacity-80">{getIcon(code)}</div>
       </div>
-      <div className="text-base opacity-90">{weatherCodes[code] || '알 수 없음'}</div>
+      <div className="text-base opacity-90">지금 {weatherCodes[code] || '알 수 없음'}</div>
       <div className="flex flex-col gap-2 w-72">
         {daily.time.map((date, i) => (
           <div key={i} className={`flex justify-between text-sm whitespace-nowrap ${i === 0 ? 'text-white font-bold' : ''}`}>
