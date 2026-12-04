@@ -14,6 +14,16 @@ const weatherCodes = {
   95: '뇌우', 96: '뇌우', 99: '뇌우',
 }
 
+function getIcon(code) {
+  if (code >= 95) return '⛈️'
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return '❄️'
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return '🌧️'
+  if (code === 45 || code === 48) return '🌫️'
+  if (code === 3) return '☁️'
+  if (code === 1 || code === 2) return '⛅'
+  return '☀️'
+}
+
 function getMessage(code, max, min) {
   if (code >= 95) return '천둥번개가 쳐요. 외출, 운전 조심하세요'
   if ((code >= 71 && code <= 77) || code === 85 || code === 86) return '눈 소식이 있어요. 길, 운전 조심하세요'
@@ -76,7 +86,10 @@ function Weather() {
   return (
     <div className="flex flex-col items-start gap-4">
       <div className="text-xl tracking-widest opacity-80">{config.city}</div>
-      <div className="text-7xl font-light">{temp}°</div>
+      <div className="flex items-center gap-4">
+        <div className="text-7xl font-light">{temp}°</div>
+        <div className="text-5xl grayscale brightness-150 opacity-80">{getIcon(code)}</div>
+      </div>
       <div className="text-base opacity-90">{weatherCodes[code] || '알 수 없음'}</div>
       <div className="flex flex-col gap-2 w-72">
         {daily.time.map((date, i) => (
