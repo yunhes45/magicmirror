@@ -46,17 +46,17 @@ function News() {
   ]
 
     return (
-    <div className="flex flex-col gap-1">
-        <div className="text-xs tracking-widest opacity-60 mb-1">NEWS</div>
-        <div className="overflow-hidden" style={{ height: '72px' }}>
+    <div className="flex flex-col gap-1 w-full min-w-0">
+        <div className="text-xs tracking-widest opacity-80 mb-1">NEWS</div>
+        <div className="overflow-hidden" style={{ height: '4.5rem' }}>
         <div
             style={{
-            transform: rolling ? 'translateY(-24px)' : 'translateY(0)',
+            transform: rolling ? 'translateY(-1.5rem)' : 'translateY(0)',
             transition: rolling ? 'transform 0.4s ease' : 'none',
             }}
         >
             {visible.map((title, i) => (
-            <div key={i} className="text-sm opacity-80 max-w-xs" style={{ height: '24px', lineHeight: '24px', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
+            <div key={i} className="text-sm" style={{ height: '1.5rem', lineHeight: '1.5rem', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
                 {title}
             </div>
             ))}

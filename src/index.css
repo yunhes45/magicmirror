@@ -8,8 +8,14 @@
   box-sizing: border-box;
 }
 
+/* 세로 1080×1920에서 1rem = 24px. 화면 크기에 비례해 글자와 여백이 함께 커지고 줄어든다. */
+html {
+  font-size: min(2.2222vw, 1.25vh);
+}
+
 body {
-  background: transparent;
+  /* 검은 부분이 하프미러에서 거울로 보인다 */
+  background: #000;
   color: #5DCAA5;
   overflow: hidden;
 }

@@ -16,10 +16,10 @@ function Clock() {
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="text-8xl font-thin">
+      <div className="text-8xl font-light">
         {hours}:{minutes}
       </div>
-      <div className="text-sm tracking-widest opacity-60">
+      <div className="text-sm tracking-widest opacity-90">
         {now.format('YYYY년 MM월 DD일 dddd')}
       </div>
     </div>

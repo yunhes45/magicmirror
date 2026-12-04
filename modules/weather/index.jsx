@@ -41,7 +41,7 @@ function Weather() {
     return () => clearInterval(interval)
   }, [])
 
-  if (!weather) return <div className="text-sm opacity-60">날씨 로딩 중...</div>
+  if (!weather) return <div className="text-sm opacity-80">날씨 로딩 중...</div>
 
   const temp = Math.round(weather.current.temperature_2m)
   const code = weather.current.weathercode
@@ -49,13 +49,13 @@ function Weather() {
 
   return (
     <div className="flex flex-col items-start gap-4">
-      <div className="text-xl tracking-widest opacity-60">{config.city}</div>
-      <div className="text-7xl font-thin">{temp}°</div>
-      <div className="text-base opacity-60">{weatherCodes[code] || '알 수 없음'}</div>
-      <div className="flex flex-col gap-3 w-64">
+      <div className="text-xl tracking-widest opacity-80">{config.city}</div>
+      <div className="text-7xl font-light">{temp}°</div>
+      <div className="text-base opacity-90">{weatherCodes[code] || '알 수 없음'}</div>
+      <div className="flex flex-col gap-2 w-72">
         {daily.time.map((date, i) => (
-          <div key={i} className="flex justify-between text-sm opacity-70">
-            <span className="opacity-60 w-20">{i === 0 ? '오늘' : dayjs(date).format('MM/DD ddd')}</span>
+          <div key={i} className="flex justify-between text-sm whitespace-nowrap">
+            <span className="opacity-80 w-24">{i === 0 ? '오늘' : dayjs(date).format('MM/DD ddd')}</span>
             <span className="flex-1 text-center">{weatherCodes[daily.weathercode[i]] || '-'}</span>
             <span className="w-24 text-right">{Math.round(daily.temperature_2m_max[i])}° / {Math.round(daily.temperature_2m_min[i])}°</span>
           </div>

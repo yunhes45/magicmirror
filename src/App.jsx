@@ -25,7 +25,7 @@ function App() {
   })
 
   return (
-    <div className="w-screen h-screen grid grid-cols-2 grid-rows-3 p-16 gap-6">
+    <div className="w-screen h-screen grid grid-cols-2 grid-rows-3 p-8 gap-6">
       <div className="flex items-start justify-start">{grid['top-left']}</div>
       <div className="flex items-start justify-end">{grid['top-right']}</div>
       <div className="flex items-start justify-start">{grid['middle-left']}</div>
