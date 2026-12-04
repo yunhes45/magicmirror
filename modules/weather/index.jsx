@@ -14,6 +14,26 @@ const weatherCodes = {
   95: '뇌우', 96: '뇌우', 99: '뇌우',
 }
 
+function getMessage(code, max, min) {
+  if (code >= 95) return '천둥번개가 쳐요. 외출, 운전 조심하세요'
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return '눈 소식이 있어요. 길, 운전 조심하세요'
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return '비 소식이 있어요. 우산 챙기고 운전 조심하세요'
+
+  // 화면에 보이는 값과 같게 반올림해서 비교
+  const high = Math.round(max)
+  const low = Math.round(min)
+
+  if (high < 0) return '하루 종일 영하예요. 단단히 입으세요'
+  if (low < 0) return '아침저녁은 영하예요. 따뜻하게 입으세요'
+  if (high >= 33) return '폭염이에요. 물 자주 드세요'
+  if (high >= 28) return '더운 날이에요. 시원하게 입으세요'
+  if (high - low >= 10) return '일교차가 커요. 겉옷 챙기세요'
+  if (high < 10) return '쌀쌀해요. 두툼하게 입으세요'
+  if (high < 17) return '선선해요. 겉옷 챙기세요'
+  if (code <= 1) return '맑은 하루예요'
+  return '좋은 하루 보내세요'
+}
+
 function Weather() {
   const [weather, setWeather] = useState(null)
 
@@ -47,6 +67,12 @@ function Weather() {
   const code = weather.current.weathercode
   const daily = weather.daily
 
+  const message = getMessage(
+    daily.weathercode[0],
+    daily.temperature_2m_max[0],
+    daily.temperature_2m_min[0],
+  )
+
   return (
     <div className="flex flex-col items-start gap-4">
       <div className="text-xl tracking-widest opacity-80">{config.city}</div>
@@ -54,13 +80,14 @@ function Weather() {
       <div className="text-base opacity-90">{weatherCodes[code] || '알 수 없음'}</div>
       <div className="flex flex-col gap-2 w-72">
         {daily.time.map((date, i) => (
-          <div key={i} className="flex justify-between text-sm whitespace-nowrap">
-            <span className="opacity-80 w-24">{i === 0 ? '오늘' : dayjs(date).format('MM/DD ddd')}</span>
+          <div key={i} className={`flex justify-between text-sm whitespace-nowrap ${i === 0 ? 'text-white font-bold' : ''}`}>
+            <span className={`w-24 ${i === 0 ? '' : 'opacity-80'}`}>{i === 0 ? '오늘' : dayjs(date).format('MM/DD ddd')}</span>
             <span className="flex-1 text-center">{weatherCodes[daily.weathercode[i]] || '-'}</span>
             <span className="w-24 text-right">{Math.round(daily.temperature_2m_max[i])}° / {Math.round(daily.temperature_2m_min[i])}°</span>
           </div>
         ))}
       </div>
+      <div className="w-72 text-xl font-bold text-white break-keep line-clamp-2">{message}</div>
     </div>
   )
 }

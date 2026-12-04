@@ -18,6 +18,7 @@ function App() {
     'middle-right': null,
     'bottom-left': null,
     'bottom-right': null,
+    center: null,
   }
 
   modules.forEach(({ Component, config }) => {
@@ -27,11 +28,14 @@ function App() {
   return (
     <div className="w-screen h-screen grid grid-cols-2 grid-rows-3 p-8 gap-6">
       <div className="flex items-start justify-start">{grid['top-left']}</div>
-      <div className="flex items-start justify-end">{grid['top-right']}</div>
+      {/* 가로 화면은 높이가 낮아 오른쪽 위 칸이 가운데 칸까지 쓴다 */}
+      <div className="flex items-start justify-end landscape:row-span-2">{grid['top-right']}</div>
       <div className="flex items-start justify-start">{grid['middle-left']}</div>
-      <div className="flex items-start justify-end">{grid['middle-right']}</div>
+      <div className={`flex items-start justify-end ${grid['middle-right'] ? '' : 'landscape:hidden'}`}>{grid['middle-right']}</div>
       <div className="flex items-end justify-start">{grid['bottom-left']}</div>
       <div className="flex items-end justify-end">{grid['bottom-right']}</div>
+      {/* 격자와 상관없이 화면 정중앙에 띄운다 */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">{grid.center}</div>
     </div>
   )
 }
