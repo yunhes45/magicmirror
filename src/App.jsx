@@ -14,6 +14,7 @@ function App() {
   const grid = {
     'top-left': null,
     'top-right': null,
+    'top-center': null,
     'middle-left': null,
     'middle-right': null,
     'bottom-left': null,
@@ -36,6 +37,7 @@ function App() {
       <div className="flex items-end justify-end">{grid['bottom-right']}</div>
       {/* 격자와 상관없이 화면 정중앙에 띄운다 */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">{grid.center}</div>
+      <div className="absolute inset-x-0 top-8 flex justify-center pointer-events-none">{grid['top-center']}</div>
     </div>
   )
 }
