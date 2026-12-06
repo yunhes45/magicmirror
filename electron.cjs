@@ -7,9 +7,6 @@ function createWindow() {
     fullscreen: true,
     autoHideMenuBar: true,
     backgroundColor: '#000000',
-    webPreferences: {
-      webSecurity: false,
-    },
   })
 
   win.loadURL('http://localhost:5173')

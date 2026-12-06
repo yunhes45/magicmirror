@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
 
-const RSS_URL = 'https://www.khan.co.kr/rss/rssdata/total_news.xml' // 경향 신문
+const RSS_URL = '/rss/rssdata/total_news.xml' // 경향 신문 (vite.config.js 프록시가 khan.co.kr로 전달)
 const DISPLAY_COUNT = 3
 
 function News() {
