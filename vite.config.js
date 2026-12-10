@@ -25,6 +25,9 @@ export default defineConfig(async ({ mode }) => {
   return {
     plugins: [react(), ...(await loadModuleServers(env))],
     server: {
+      watch: {
+        ignored: ['**/modules/voice/.venv/**', '**/modules/voice/models/**', '**/modules/voice/cache/**'],
+      },
       proxy: {
         // 경향신문 RSS는 브라우저 CORS를 허용하지 않아 개발 서버가 대신 받아옴
         '/rss': {

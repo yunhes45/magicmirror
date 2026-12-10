@@ -25,3 +25,10 @@ dist-ssr
 
 # Environment variables
 .env
+
+# 음성 모듈 (Python 가상환경, 모델, 캐시)
+modules/voice/.venv/
+modules/voice/models/
+modules/voice/cache/
+__pycache__/
+modules/voice/.words
