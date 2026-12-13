@@ -15,11 +15,11 @@ function Clock() {
   const minutes = String(now.minute()).padStart(2, '0')
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1 items-center">
       <div className="text-8xl font-light">
         {hours}:{minutes}
       </div>
-      <div className="text-sm tracking-widest opacity-90">
+      <div className="text-lg tracking-widest opacity-90">
         {now.format('YYYY년 MM월 DD일 dddd')}
       </div>
     </div>

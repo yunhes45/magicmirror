@@ -10,12 +10,12 @@
 
 /* 가로 1920×1080, 세로 1080×1920에서 1rem = 24px. 화면 크기에 비례해 글자와 여백이 함께 커지고 줄어든다. */
 html {
-  font-size: min(2.2222vw, 1.25vh);
+  font-size: min(2.67vw, 1.5vh);
 }
 
 @media (orientation: landscape) {
   html {
-    font-size: min(1.25vw, 2.2222vh);
+    font-size: min(1.5vw, 2.67vh);
   }
 }
 

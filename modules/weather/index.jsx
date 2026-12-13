@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import axios from 'axios'
 import dayjs from 'dayjs'
 import config from './config.js'
+import Effect from './effect.jsx'
 
 const weatherCodes = {
   0: '맑음',
@@ -85,6 +86,7 @@ function Weather() {
 
   return (
     <div className="flex flex-col items-start gap-4">
+      <Effect code={73} />
       <div className="text-xl tracking-widest opacity-80">{config.city}</div>
       <div className="flex items-center gap-4">
         <div className="text-7xl font-light">{temp}°</div>
