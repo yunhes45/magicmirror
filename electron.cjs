@@ -1,5 +1,8 @@
 const { app, BrowserWindow } = require('electron')
 
+app.commandLine.appendSwitch('ignore-gpu-blocklist')
+app.commandLine.appendSwitch('enable-gpu-rasterization')
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 1920,
