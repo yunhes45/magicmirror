@@ -52,6 +52,9 @@ function DriveTime() {
     }
   }, [])
 
+  // 키 값을 받는 모듈은 키가 없을 시 화면에서 제거
+  if (routes.length === 0) return null
+
   return (
     <div className="flex flex-col gap-2 w-96">
       <div className="text-xs tracking-widest opacity-80 mb-1">DRIVE TIME</div>

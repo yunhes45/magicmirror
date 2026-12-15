@@ -2,14 +2,13 @@ const moduleFiles = import.meta.glob('../modules/*/index.jsx', { eager: true })
 const configFiles = import.meta.glob('../modules/*/config.js', { eager: true })
 
 function App() {
-  const modules = Object.entries(moduleFiles).map(([path, mod]) => {
-    const configPath = path.replace('index.jsx', 'config.js')
-    const config = configFiles[configPath]?.default
-    return {
+  // config.js의 enabled가 true인 모듈만 화면에 올린다 (기본은 안 보임)
+  const modules = Object.entries(moduleFiles)
+    .map(([path, mod]) => ({
       Component: mod.default,
-      config,
-    }
-  })
+      config: configFiles[path.replace('index.jsx', 'config.js')]?.default,
+    }))
+    .filter(({ config }) => config?.enabled)
 
   const grid = {
     'top-left': null,

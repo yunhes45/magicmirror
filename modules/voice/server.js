@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 import readline from 'node:readline'
+import config from './config.js'
 
 const WAKE_REPLY = '안녕하세요' // "헤이 미러"만 말했을 때 하는 대답. "네?" 같은 걸로 바꿔도 돼요
 const RESUME_DELAY = 700       // 말이 끝난 뒤 이만큼 기다렸다가 다시 들어요 (메아리 방지)
@@ -14,6 +15,9 @@ export default function voicePlugin(env) {
   return {
     name: 'voice',
     configureServer(server) {
+      // config.js에서 enabled를 켠 거울에서만 음성을 쓴다
+      if (!config.enabled) return
+
       // 가상환경이 없으면 음성 기능만 끄고 나머지는 그대로 돌아가요
       if (!fs.existsSync(py)) {
         console.warn('[voice] .venv가 없어서 음성 기능을 건너뛰어요')

@@ -1,5 +1,6 @@
 export default {
   position: 'center',
+  enabled: true,
   texts: [
     '안녕',
     '오늘도 좋은 하루',

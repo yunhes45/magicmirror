@@ -1,3 +1,4 @@
 export default {
-    position: 'top-center'
+    position: 'top-center',
+    enabled: true,
 }
