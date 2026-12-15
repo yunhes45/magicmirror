@@ -19,6 +19,10 @@ html {
   }
 }
 
+* {
+  cursor: none !important;
+}
+
 body {
   /* 검은 부분이 하프미러에서 거울로 보인다 */
   background: #000;
