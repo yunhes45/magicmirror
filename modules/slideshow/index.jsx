@@ -18,12 +18,16 @@ export default function Slideshow() {
 
   const { intervalSec, slideSec } = config
   const current = Math.floor((tick % intervalSec) / slideSec)
+  const showing = current < images.length
 
   return (
     <div className="fixed inset-0 z-20 pointer-events-none overflow-hidden">
+      <div
+        className={`absolute inset-0 bg-black/90 transition-opacity duration-[1500ms] ${showing ? 'opacity-100' : 'opacity-0'}`}
+      />
       {images.map((src, i) => {
         const place = i === current
-          ? 'translate-x-0 scale-100 opacity-90'
+          ? 'translate-x-0 scale-100 opacity-95'
           : i === current - 1
             ? '-translate-x-[12vw] scale-105 opacity-0'
             : 'translate-x-[12vw] scale-95 opacity-0'
@@ -36,7 +40,7 @@ export default function Slideshow() {
             <img
               src={src}
               alt=""
-              className="block max-w-[85vw] max-h-[65vh] [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent),linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] [mask-composite:intersect]"
+              className="block max-w-[100vw] max-h-[90vh] [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent),linear-gradient(to_bottom,transparent,black_5%,black_95%,transparent)] [mask-composite:intersect]"
             />
           </div>
         )
