@@ -1,4 +1,4 @@
 export default {
   position: 'bottom-right',
-  enabled: true,
+  enabled: false,
 }

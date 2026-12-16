@@ -32,3 +32,6 @@ modules/voice/models/
 modules/voice/cache/
 __pycache__/
 modules/voice/.words
+
+# 슬라이드쇼 모듈 이미지
+modules/slideshow/images/
