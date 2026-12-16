@@ -23,14 +23,15 @@ export default function Slideshow() {
   return (
     <div className="fixed inset-0 z-20 pointer-events-none overflow-hidden">
       <div
-        className={`absolute inset-0 bg-black/90 transition-opacity duration-[1500ms] ${showing ? 'opacity-100' : 'opacity-0'}`}
+        className={`absolute inset-0 backdrop-blur-[4px] bg-black/30 transition-opacity duration-[1500ms] ${showing ? 'opacity-100' : 'opacity-0'}`}
       />
       {images.map((src, i) => {
-        const place = i === current
-          ? 'translate-x-0 scale-100 opacity-95'
+        const active = i === current
+        const place = active
+          ? 'translate-x-0 opacity-95'
           : i === current - 1
-            ? '-translate-x-[12vw] scale-105 opacity-0'
-            : 'translate-x-[12vw] scale-95 opacity-0'
+            ? '-translate-x-[8vw] opacity-0'
+            : 'translate-x-[8vw] opacity-0'
 
         return (
           <div
@@ -40,7 +41,7 @@ export default function Slideshow() {
             <img
               src={src}
               alt=""
-              className="block max-w-[100vw] max-h-[90vh] [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent),linear-gradient(to_bottom,transparent,black_5%,black_95%,transparent)] [mask-composite:intersect]"
+              className={`block max-w-[95vw] max-h-[82vh] rounded-[4rem] transition-transform ease-out duration-[5000ms] ${active ? 'scale-[1.15]' : 'scale-90'} [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent),linear-gradient(to_bottom,transparent,black_8%,black_92%,transparent)] [mask-composite:intersect]`}
             />
           </div>
         )
