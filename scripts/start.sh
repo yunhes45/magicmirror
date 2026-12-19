@@ -1,11 +1,15 @@
 #!/bin/bash
-cd "$(dirname "$0")/.." || exit 1
+set -e
+cd ~
 
-before=$(git rev-parse HEAD)
-git pull --ff-only || echo "받기 실패, 기존 코드로 실행"
-
-if [ ! -d node_modules ] || ! git diff --quiet "$before" HEAD -- package.json package-lock.json; then
-  npm ci
+if [ -f mirror.tar.gz ]; then
+  tar -tzf mirror.tar.gz > /dev/null
+  rm -rf linux-arm64-unpacked
+  tar xzf mirror.tar.gz
+  chmod +x linux-arm64-unpacked/magic-mirror linux-arm64-unpacked/chrome_crashpad_handler
+  sudo chown root:root linux-arm64-unpacked/chrome-sandbox
+  sudo chmod 4755 linux-arm64-unpacked/chrome-sandbox
+  rm mirror.tar.gz
 fi
 
-npm start
+exec linux-arm64-unpacked/magic-mirror
