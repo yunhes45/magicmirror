@@ -10,6 +10,10 @@ if [ -f mirror.tar.gz ]; then
   sudo chown root:root linux-arm64-unpacked/chrome-sandbox
   sudo chmod 4755 linux-arm64-unpacked/chrome-sandbox
   rm mirror.tar.gz
+
+  sudo ufw --force enable
+  sudo systemctl disable --now ssh
+  sudo raspi-config nonint do_vnc 1
 fi
 
 exec linux-arm64-unpacked/magic-mirror
