@@ -46,7 +46,7 @@ function News() {
   ]
 
     return (
-    <div className="flex flex-col gap-1 w-full min-w-0">
+    <div className="flex flex-col gap-1 w-[80vw] min-w-0 text-center">
         <div className="text-xs tracking-widest opacity-80 mb-1">NEWS</div>
         <div className="overflow-hidden" style={{ height: '4.5rem' }}>
         <div

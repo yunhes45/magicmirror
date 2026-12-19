@@ -41,7 +41,7 @@ export default function Slideshow() {
             <img
               src={src}
               alt=""
-              className={`block max-w-[95vw] max-h-[82vh] rounded-[4rem] transition-transform ease-out duration-[5000ms] ${active ? 'scale-[1.15]' : 'scale-90'} [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent),linear-gradient(to_bottom,transparent,black_8%,black_92%,transparent)] [mask-composite:intersect]`}
+              className={`block max-w-[80vw] max-h-[60vh] transition-transform ease-out duration-[5000ms] ${active ? 'scale-100' : 'scale-90'} [mask-image:radial-gradient(ellipse_closest-side,black_85%,transparent)]`}
             />
           </div>
         )

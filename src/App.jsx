@@ -18,6 +18,7 @@ function App() {
     'middle-right': null,
     'bottom-left': null,
     'bottom-right': null,
+    'bottom-center': null,
     center: null,
   }
 
@@ -37,6 +38,7 @@ function App() {
       {/* 격자와 상관없이 화면 정중앙에 띄운다 */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">{grid.center}</div>
       <div className="absolute inset-x-0 top-8 flex justify-center pointer-events-none">{grid['top-center']}</div>
+      <div className="absolute inset-x-0 bottom-8 flex justify-center pointer-events-none">{grid['bottom-center']}</div>
     </div>
   )
 }

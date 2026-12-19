@@ -1,6 +1,6 @@
 export default {
   position: 'bottom-right',
   enabled: true,
-  intervalSec: 30,
+  intervalSec: 60,
   slideSec: 4,
 }
