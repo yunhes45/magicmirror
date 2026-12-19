@@ -23,6 +23,7 @@ export default defineConfig(async ({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
   return {
+    base: './',
     plugins: [react(), ...(await loadModuleServers(env))],
     server: {
       watch: {
