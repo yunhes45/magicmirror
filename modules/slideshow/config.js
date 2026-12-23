@@ -1,5 +1,5 @@
 export default {
-  position: 'bottom-right',
+  position: 'overlay',
   enabled: true,
   intervalSec: 60,
   slideSec: 2,

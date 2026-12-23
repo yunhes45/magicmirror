@@ -21,6 +21,7 @@ function Calendar() {
   const days = []
   for (let i = 0; i < startDay; i++) days.push(null)
   for (let i = 1; i <= daysInMonth; i++) days.push(i)
+  while (days.length < 42) days.push(null)
 
   return (
     <div className="flex flex-col gap-1 w-80 -ml-[0.9rem]">
@@ -40,7 +41,7 @@ function Calendar() {
                 : 'opacity-90'
             }`}
           >
-            {day || ''}
+            {day || '\u00a0'}
           </div>
         ))}
       </div>

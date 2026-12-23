@@ -5,6 +5,7 @@ function App() {
   // config.js의 enabled가 true인 모듈만 화면에 올린다 (기본은 안 보임)
   const modules = Object.entries(moduleFiles)
     .map(([path, mod]) => ({
+      path,
       Component: mod.default,
       config: configFiles[path.replace('index.jsx', 'config.js')]?.default,
     }))
@@ -20,10 +21,11 @@ function App() {
     'bottom-right': null,
     'bottom-center': null,
     center: null,
+    overlay: null,
   }
 
-  modules.forEach(({ Component, config }) => {
-    if (config?.position) grid[config.position] = <Component />
+  modules.forEach(({ path, Component, config }) => {
+    if (config?.position) (grid[config.position] ||= []).push(<Component key={path} />)
   })
 
   return (
@@ -31,7 +33,7 @@ function App() {
       <div className="flex items-start justify-start">{grid['top-left']}</div>
       {/* 가로 화면은 높이가 낮아 오른쪽 위 칸이 가운데 칸까지 쓴다 */}
       <div className="flex items-start justify-end landscape:row-span-2">{grid['top-right']}</div>
-      <div className="flex items-start justify-start">{grid['middle-left']}</div>
+      <div className="flex flex-col items-start justify-start">{grid['middle-left']}</div>
       <div className={`flex items-start justify-end ${grid['middle-right'] ? '' : 'landscape:hidden'}`}>{grid['middle-right']}</div>
       <div className="flex items-end justify-start">{grid['bottom-left']}</div>
       <div className="flex items-end justify-end">{grid['bottom-right']}</div>
@@ -39,6 +41,7 @@ function App() {
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">{grid.center}</div>
       <div className="absolute inset-x-0 top-8 flex justify-center pointer-events-none">{grid['top-center']}</div>
       <div className="absolute inset-x-0 bottom-8 flex justify-center pointer-events-none">{grid['bottom-center']}</div>
+      {grid.overlay}
     </div>
   )
 }
