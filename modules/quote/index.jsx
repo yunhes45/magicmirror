@@ -27,7 +27,7 @@ function Quote() {
 
   return (
     <div
-      className={`max-w-3xl px-6 text-center text-5xl text-white break-keep whitespace-pre-line transition-opacity ease-in-out ${
+      className={`translate-y-24 max-w-3xl px-6 text-center text-5xl text-white break-keep whitespace-pre-line transition-opacity ease-in-out ${
         visible ? 'opacity-100' : 'opacity-0'
       }`}
       style={{ transitionDuration: `${FADE_TIME}ms`, fontFamily: "'Hi Melody', cursive" }}
